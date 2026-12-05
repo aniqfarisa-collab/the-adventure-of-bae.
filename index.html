@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Adventure of Bae</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<audio id="bgm" loop>
+    <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music" onclick="toggleMusic()">
+    🔇 Music
+</button>
+
+
+<!-- ================= INTRO ================= -->
+
+<section id="intro" class="screen">
+
+    <div class="ocean"></div>
+
+    <div class="panel center">
+
+        <div class="skull">
+            🏴‍☠️
+        </div>
+
+        <span class="badge">
+            A SPECIAL ADVENTURE
+        </span>
+
+        <h1>
+            THE ADVENTURE
+            <br>
+            OF BAE
+        </h1>
+
+        <p class="sub">
+            Satu pertemuan.
+            Banyak cerita.
+            <br>
+            Dan sebuah perjalanan
+            yang belum selesai.
+        </p>
+
+        <button class="btn gold" onclick="go('battle')">
+            ⚓ START THE ADVENTURE
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BATTLE ================= -->
+
+<section id="battle" class="screen scene hidden">
+
+    <div class="storm"></div>
+
+    <div class="panel center">
+
+        <span class="badge">
+            CHAPTER I — BEFORE THE JOURNEY
+        </span>
+
+        <h2>
+            Every brave heart
+            <br>
+            has survived its own storm.
+        </h2>
+
+        <p class="sub">
+            Sebelum perjalanan dimulai,
+            ada hari-hari yang mungkin tidak mudah.
+            <br>
+            Tapi seseorang tetap berjalan,
+            meski tidak selalu tahu ke mana arahnya.
+        </p>
+
+        <div class="battle">
+            <div>⚔️</div>
+            <div>🔥</div>
+            <div>⚡</div>
+        </div>
+
+        <button class="btn" onclick="go('mountain')">
+            Lanjut →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MOUNTAIN ================= -->
+
+<section id="mountain" class="screen mountain hidden">
+
+    <div class="wind"></div>
+
+    <div class="panel center">
+
+        <span class="badge">
+            27 NOVEMBER 2025
+        </span>
+
+        <h2>
+            Then, on a mountain...
+        </h2>
+
+        <p class="sub">
+            Di tengah perjalanan mendaki Roblox,
+            dua orang yang awalnya hanya pemain biasa
+            bertemu tanpa tahu kalau hari itu
+            akan menjadi awal dari banyak cerita.
+        </p>
+
+        <div class="charpair">
+
+            <div class="char">
+                <img
+                    src="./ace.png"
+                    alt="Ace">
+            </div>
+
+            <div class="char girl">
+                <img
+                    src="./cewek.png"
+                    alt="Girl">
+            </div>
+
+        </div>
+
+        <p class="quote">
+            Kadang, pertemuan yang paling sederhana
+            justru menjadi bagian yang paling susah dilupakan.
+        </p>
+
+        <button class="btn" onclick="go('sea')">
+            Naik ke kapal →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SEA ================= -->
+
+<section id="sea" class="screen sea hidden">
+
+    <div class="panel center">
+
+        <span class="badge">
+            THE JOURNEY BEGINS
+        </span>
+
+        <h2>
+            From a mountain to the sea.
+        </h2>
+
+        <p class="sub">
+            Setelah itu, ada Fish It,
+            obrolan, bercanda,
+            dan cerita-cerita kecil
+            yang pelan-pelan membuat
+            perjalanan ini terasa nyaman.
+        </p>
+
+        <div class="boat">
+            ⛵
+        </div>
+
+        <div class="sea-fish">
+            🎣　🐟　🎣
+        </div>
+
+        <button class="btn gold sea-button" onclick="go('date')">
+            Lanjut berlayar →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DATE ================= -->
+
+<section id="date" class="screen hidden">
+
+    <div class="panel center">
+
+        <div class="card">
+
+            <span class="badge">
+                SECRET CODE
+            </span>
+
+            <h2>
+                When did our adventure begin?
+            </h2>
+
+            <p class="sub">
+                Masukkan tanggal pertama kali
+                kita bertemu.
+                <br><br>
+                Format:
+                <b>DD/MM/YYYY</b>
+            </p>
+
+            <input
+                id="dateInput"
+                placeholder="27/11/2025"
+                autocomplete="off">
+
+            <p id="dateMsg" class="error"></p>
+
+            <button class="btn" onclick="checkDate()">
+                🔐 UNLOCK THE MAP
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAP ================= -->
+
+<section
+    id="map"
+    class="screen hidden map-screen">
+
+    <div class="panel center">
+
+        <span class="badge">
+            CHAPTER II — THE SEVEN ISLANDS
+        </span>
+
+        <h2>
+            Find the hidden memories.
+        </h2>
+
+        <p class="sub">
+            Mulai dari Fisherman Island.
+            <br>
+            Klik pulau sesuai nomor
+            untuk membuka perjalanan.
+            <br>
+            Setiap pulau menyimpan
+            satu hal yang aku kagumi darimu.
+        </p>
+
+        <div class="mapwrap">
+
+            <div class="map-title">
+                MAP OF OUR LITTLE ADVENTURE
+            </div>
+
+            <div class="route">
+
+                <svg
+                    viewBox="0 0 900 540"
+                    preserveAspectRatio="none">
+
+                    <path d="
+                        M120 390
+                        C170 300
+                        210 230
+                        280 165
+                        S420 350
+                        500 325
+                        S600 150
+                        650 130
+                        S700 330
+                        790 270
+                        S720 130
+                        470 90
+                    "></path>
+
+                </svg>
+
+            </div>
+
+
+            <button class="island i1" data-n="1" onclick="island(1)">
+                CRATER<br>ISLAND
+            </button>
+
+            <button class="island i2" data-n="2" onclick="island(2)">
+                TROPICAL<br>GROVE
+            </button>
+
+            <button class="island i3" data-n="3" onclick="island(3)">
+                CORAL<br>REEFS
+            </button>
+
+            <button class="island i4" data-n="4" onclick="island(4)">
+                LOST<br>ISLE
+            </button>
+
+            <button class="island i5" data-n="5" onclick="island(5)">
+                KOHANA<br>ISLAND
+            </button>
+
+            <button class="island i6" data-n="6" onclick="island(6)">
+                ANCIENT<br>JUNGLE
+            </button>
+
+            <button class="island i7" data-n="7" onclick="island(7)">
+                ESOTERIC<br>DEPTHS
+            </button>
+
+            <div id="mapboat" class="mapboat">
+                ⛵
+            </div>
+
+        </div>
+
+        <p id="mapMsg" class="map-message">
+            Fisherman Island ⚓ —
+            tempat perjalanan dimulai.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ISLAND MODAL ================= -->
+
+<div id="islandModal" class="hidden">
+
+    <div class="modal">
+
+        <span id="islandNum" class="badge"></span>
+
+        <h2 id="islandName"></h2>
+
+        <p id="islandQuote" class="quote"></p>
+
+        <p id="islandExtra" class="sub"></p>
+
+        <button class="btn gold" onclick="closeIsland()">
+            ⛵ Lanjutkan perjalanan
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ESOTERIC ================= -->
+
+<section id="esoteric" class="screen sea hidden">
+
+    <div class="panel center">
+
+        <span class="badge">
+            FINAL DESTINATION
+        </span>
+
+        <h2>
+            Esoteric Depths
+        </h2>
+
+        <p class="sub">
+            Di tempat paling dalam,
+            ada satu pertanyaan kecil
+            tentang sesuatu yang pernah
+            kamu nyanyikan.
+        </p>
+
+        <div class="card final-card">
+
+            <div class="music-icon">
+                🌊🎶
+            </div>
+
+            <h2 class="small-heading">
+                Apa yang kamu nyanyikan
+                waktu itu?
+            </h2>
+
+            <input
+                id="songInput"
+                placeholder="Tulis jawabannya..."
+                autocomplete="off">
+
+            <p id="songMsg" class="error"></p>
+
+            <button class="btn" onclick="checkSong()">
+                🎵 JAWAB
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CAKE ================= -->
+
+<section id="cake" class="screen cake-screen hidden">
+
+    <div class="panel center">
+
+        <p class="fade-text">
+            THE SEA HAS GONE SILENT...
+        </p>
+
+        <div class="cake">
+            🎂
+        </div>
+
+        <div id="flames" class="flames">
+            🔥 🔥 🔥
+        </div>
+
+        <h2 id="cakeTitle">
+            Make a wish.
+        </h2>
+
+        <p id="blowText" class="sub">
+            Tekan tombol <b>BLOW</b>
+            tiga kali untuk memadamkan semua lilin.
+        </p>
+
+        <button
+            id="blowBtn"
+            class="btn gold"
+            onclick="blow()">
+
+            💨 BLOW
+
+        </button>
+
+        <p id="blowCount">
+            Lilin: 3
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+
+<section id="profile" class="screen profile hidden">
+
+    <div class="panel">
+
+        <span class="badge">
+            CHAPTER III — THE PERSON BEHIND THE STORY
+        </span>
+
+        <h2>
+            So... who is Bae?
+        </h2>
+
+        <div class="card">
+
+            <img
+                class="profile-img"
+                src="./ace.png"
+                alt="Ahmad">
+
+            <h2>
+                Ahmad Mawaldi
+            </h2>
+
+            <p class="sub">
+                The guy who started as a stranger
+                on a mountain...
+                <br>
+                and somehow became someone
+                I enjoy having around.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    Baik & perhatian
+                    <b>95%</b>
+                    <div class="bar">
+                        <i style="width:95%"></i>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    Humor / bikin ketawa
+                    <b>90%</b>
+                    <div class="bar">
+                        <i style="width:90%"></i>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    Kedewasaan
+                    <b>96%</b>
+                    <div class="bar">
+                        <i style="width:96%"></i>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    Suka musik
+                    <b>92%</b>
+                    <div class="bar">
+                        <i style="width:92%"></i>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    Seru diajak cerita
+                    <b>94%</b>
+                    <div class="bar">
+                        <i style="width:94%"></i>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    Lupa ngabarin 😭
+                    <b>99%</b>
+                    <div class="bar">
+                        <i style="width:99%"></i>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="go('story')">
+            Lihat perjalanan kita →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STORY ================= -->
+
+<section id="story" class="screen hidden">
+
+    <div class="panel">
+
+        <span class="badge">
+            A LITTLE TIMELINE
+        </span>
+
+        <h2>
+            How it started.
+        </h2>
+
+        <div class="timeline">
+
+            <div class="time card">
+                <b>27 NOV<br>2025</b>
+
+                <div>
+                    <h3>Pertemuan pertama</h3>
+
+                    <p class="sub">
+                        Ketemu di Roblox
+                        saat mendaki gunung.
+                        Sesederhana itu.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="time card">
+                <b>AFTER<br>THAT</b>
+
+                <div>
+                    <h3>Fish It 🎣</h3>
+
+                    <p class="sub">
+                        Main bareng,
+                        ngobrol,
+                        dan mulai terbiasa
+                        dengan kehadiran satu sama lain.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="time card">
+                <b>MORE<br>STORIES</b>
+
+                <div>
+                    <h3>Tempat cerita</h3>
+
+                    <p class="sub">
+                        Saat aku capek
+                        atau lagi nggak baik-baik saja,
+                        ngobrol dan cerita sama kamu
+                        sering kali bisa bikin suasana
+                        jadi lebih ringan.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="time card">
+                <b>ONE<br>DAY</b>
+
+                <div>
+                    <h3>Music plan 🎵</h3>
+
+                    <p class="sub">
+                        Sama-sama suka musik
+                        dan pernah punya rencana
+                        bikin musik bareng.
+
+                        Semoga suatu hari
+                        benar-benar kejadian.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="go('memories')">
+            Lihat memories →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MEMORIES ================= -->
+
+<section id="memories" class="screen hidden">
+
+    <div class="panel">
+
+        <span class="badge">
+            OUR MEMORIES
+        </span>
+
+        <h2>
+            Things worth keeping.
+        </h2>
+
+        <p class="sub">
+            Memories from our little adventure.
+        </p>
+
+
+        <div class="gallery">
+
+            <div class="media-item">
+                <img src="./foto1.jpg" alt="Memory 1">
+            </div>
+
+            <div class="media-item">
+                <img src="./foto2.jpg" alt="Memory 2">
+            </div>
+
+            <div class="media-item">
+                <img src="./foto3.jpg" alt="Memory 3">
+            </div>
+
+            <div class="media-item">
+                <img src="./foto4.jpg" alt="Memory 4">
+            </div>
+
+            <div class="media-item">
+                <img src="./foto5.jpg" alt="Memory 5">
+            </div>
+
+            <div class="media-item">
+                <img src="./foto6.jpg" alt="Memory 6">
+            </div>
+
+        </div>
+
+
+        <h2 class="memories-video-title">
+            A few moving memories 🎬
+        </h2>
+
+
+        <div class="video-grid">
+
+            <div class="video-item">
+
+                <video
+                    controls
+                    preload="metadata"
+                    playsinline>
+
+                    <source
+                        src="./video1.mp4"
+                        type="video/mp4">
+
+                    Browser kamu tidak mendukung video.
+                </video>
+
+            </div>
+
+
+            <div class="video-item">
+
+                <video
+                    controls
+                    preload="metadata"
+                    playsinline>
+
+                    <source
+                        src="./video2.mp4"
+                        type="video/mp4">
+
+                    Browser kamu tidak mendukung video.
+                </video>
+
+            </div>
+
+        </div>
+
+
+        <button class="btn" onclick="go('letter')">
+            Ada satu hal lagi →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LETTER ================= -->
+
+<section id="letter" class="screen hidden">
+
+    <div class="panel">
+
+        <span class="badge">
+            A LETTER FROM ME
+        </span>
+
+        <div class="card letter">
+
+Hai, Bae.
+
+Kalau kamu sampai di halaman ini,
+berarti kamu sudah menyelesaikan
+perjalanan kecil yang sengaja aku buat untukmu.
+
+Aku nggak tahu persis kapan seseorang
+bisa berubah dari “orang yang baru dikenal”
+menjadi seseorang yang terasa nyaman
+untuk diajak cerita.
+
+Tapi mungkin,
+perjalanan kita memang berjalan
+pelan-pelan seperti itu.
+
+Aku suka caramu yang awalnya cuek,
+tapi kalau sudah nyaman malah bisa cerita banyak.
+
+Aku suka cara kamu bisa membuat
+obrolan sederhana terasa menyenangkan.
+
+Dan mungkin kamu nggak selalu sadar,
+tapi ada saat-saat ketika cerita sama kamu
+bisa membuat hari yang tadinya berat
+terasa sedikit lebih ringan.
+
+Kamu juga punya sisi dewasa
+yang kadang bikin aku kagum.
+
+Kadang kamu terasa jauh lebih tenang
+daripada aku.
+
+Kamu bisa jadi teman bercanda,
+tapi di waktu lain bisa jadi tempat
+bertukar cerita yang serius.
+
+Walaupun satu hal masih tetap sama...
+
+kamu bilang “jangan ngilang”,
+
+tapi kadang kamu sendiri
+yang menghilang duluan. 😭
+
+Terima kasih karena sudah menjadi
+bagian dari perjalanan kecil ini.
+
+Terima kasih sudah bertahan
+dengan segala cerita dan tingkahku juga.
+
+Dan soal rencana bikin musik bareng...
+
+aku masih ingat. 🎵
+
+Semoga suatu hari nanti
+kita benar-benar bisa membuat satu lagu
+yang ketika didengar lagi,
+kita bisa bilang,
+
+“Eh, ternyata kita pernah sampai
+di titik ini.”
+
+Happy birthday, Bae.
+
+Tetap jadi Ahmad yang aku kenal.
+
+Tetap punya banyak cerita.
+
+Tetap tertawa.
+
+Dan kalau bisa...
+
+jangan lupa ngabarin. 🤍
+
+        </div>
+
+        <button class="btn gold" onclick="go('treasure')">
+            Buka harta karun terakhir →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FINAL ================= -->
+
+<section id="treasure" class="screen treasure hidden">
+
+    <div class="panel center">
+
+        <div class="chest">
+            🎁
+        </div>
+
+        <span class="badge">
+            TREASURE UNLOCKED
+        </span>
+
+        <h2>
+            HAPPY BIRTHDAY, BAE!
+        </h2>
+
+        <p class="final">
+            Ahmad Mawaldi
+        </p>
+
+        <p class="sub">
+            Semoga tahun ini membawa
+            lebih banyak tawa,
+            <br>
+            cerita, musik,
+            dan perjalanan baru.
+        </p>
+
+        <div class="final-icons">
+            ⚓ 🎂 🎵 🌊 ❤️
+        </div>
+
+        <p class="quote">
+            Our adventure doesn't end here.
+            This is just another chapter.
+        </p>
+
+        <button class="btn gold" onclick="celebrate()">
+            ✨ One more surprise
+        </button>
+
+    </div>
+
+</section>
+
+
+<script src="./script.js"></script>
+
+</body>
+</html>
